@@ -19,9 +19,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - uses: calcit-lang/setup-calcit@v1.5.1
+      - uses: calcit-lang/setup-calcit@v1.5.2
         with:
-          version: "0.52.0"
+          version: "0.53.0"
           tools: calcit,caps
       - name: Install dependencies
         run: |
