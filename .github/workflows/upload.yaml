@@ -21,7 +21,7 @@ jobs:
           package-manager-cache: false
       - uses: calcit-lang/setup-calcit@v1.5.2
         with:
-          version: "0.53.0"
+          deps-file: deps.cirru
           tools: calcit,caps
       - name: Install dependencies
         run: |
