@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@calcit/procs": "0.58.2",
+    "@calcit/procs": "0.60.1",
     "react": "^17.0.2",
     "react-dom": "^17.0.2"
   },
