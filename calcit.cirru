@@ -3,14 +3,13 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/
       :type-slots $ {} $ :dispatch-op 'app.schema/Action
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container ()
             div
               {} $ :style $ merge ui/global ui/column
@@ -31,9 +30,8 @@
                   {} $ :overflow :auto
                 map-indexed demos $ fn (idx demo)
                   [] idx $ comp-demo demo
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component)
-        'comp-demo $ %{} 'CodeEntry (:doc |)
+        'comp-demo $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-demo (demo)
             div
               {} $ :style $ merge ui/row-parted
@@ -48,66 +46,56 @@
                 span
                   {} $ :style $ {} (:color |#888) (:font-size 13)
                   <> $ .unwrap-or (get demo :desc) |
-          :examples $ []
           :schema $ quote $ Fn (Map Tag String) (-> respo.schema/Component)
-        'demos $ %{} 'CodeEntry (:doc |)
+        'demos $ %{} 'CodeEntry
           :code $ quote $ def demos
             []
               {} (:name |default) (:desc "|Default canvas demo") (:url |https://github.com/calcit-lang/corokia-examples)
               {} (:name |primes) (:desc "|Prime whirl animation") (:url |https://github.com/calcit-lang/corokia-examples)
               {} (:name |complex) (:desc "|Complex plane demo") (:url |https://github.com/calcit-lang/corokia-examples)
               {} (:name |rose) (:desc "|Rose curve demo") (:url |https://github.com/calcit-lang/corokia-examples)
-          :examples $ []
           :schema $ quote $ List (Map Tag String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.core :as ui)
-            respo.core :refer $ defcomp div span a <> list->
-            respo.comp.space :refer $ =<
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
+          respo.core :refer $ defcomp div span a <> list->
+          respo.comp.space :refer $ =<
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (action)
             match action $
               :noop
               , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/Action (-> Unit)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             .unwrap $ query-selector |.app
-          :examples $ []
           :schema $ quote respo.dom/DomElement
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors) (render-app!) (println build-errors)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with! mount-target
               fn () $ comp-container
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with!
-            respo.ffi.browser :refer $ query-selector
-            app.comp.container :refer $ comp-container
-            app.schema :as schema
-            |./calcit.build-errors :default build-errors
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with!
+          respo.ffi.browser :refer $ query-selector
+          app.comp.container :refer $ comp-container
+          app.schema :as schema
+          |./calcit.build-errors :default build-errors
     'app.schema $ %{} 'FileEntry
       :defs $ {} $ 'Action
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defenum Action (:noop)
-          :examples $ []
           :schema $ quote EnumDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
