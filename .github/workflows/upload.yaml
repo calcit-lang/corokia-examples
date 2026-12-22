@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - uses: calcit-lang/setup-calcit@v1.5.2
+      - uses: calcit-lang/setup-calcit@v1.5.3
         with:
           deps-file: deps.cirru
           tools: calcit,caps
