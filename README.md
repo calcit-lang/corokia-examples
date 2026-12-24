@@ -1,6 +1,6 @@
 # Corokia Examples
 
-[在 Calcit Viewer 中浏览源码](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/corokia-examples)
+<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/corokia-examples" target="_blank" rel="noopener noreferrer">在 Calcit Viewer 中浏览源码</a>
 
 这个仓库提供 Corokia 示例索引。原运行时解释器已退役，页面保留示例源码入口。
 
