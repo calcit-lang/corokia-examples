@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - uses: calcit-lang/setup-calcit@v1.6.1
+      - uses: calcit-lang/setup-calcit@v1.7.0
         with:
           deps-file: deps.cirru
           tools: calcit,caps
@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           corepack enable
           yarn install --immutable
-          caps --ci --strict
+          caps --strict --ci --locked
           caps verify --toolchain
       - name: Validate Calcit
         run: |
