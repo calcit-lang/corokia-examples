@@ -30,7 +30,7 @@
                   {} $ :overflow :auto
                 map-indexed demos $ fn (idx demo)
                   [] idx $ comp-demo demo
-          :schema $ quote $ Fn (-> respo.schema/Component)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-demo $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-demo (demo)
             div
@@ -46,7 +46,7 @@
                 span
                   {} $ :style $ {} (:color |#888) (:font-size 13)
                   <> $ .unwrap-or (get demo :desc) |
-          :schema $ quote $ Fn (Map Tag String) (-> respo.schema/Component)
+          :schema $ quote $ Fn (Map Tag String) (-> respo.schema/Component) (:features :io :state)
         'demos $ %{} 'CodeEntry
           :code $ quote $ def demos
             []
